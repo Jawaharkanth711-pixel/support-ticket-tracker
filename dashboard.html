@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-number">{{ total_tickets }}</div>
+      <div class="card-label">Total Tickets</div>
+    </div>
+    <div class="card">
+      <div class="card-number">{{ open_tickets }}</div>
+      <div class="card-label">Open Tickets</div>
+    </div>
+  </div>
+
+  <h2>Average Resolution Time by Category</h2>
+  {% if category_stats %}
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Resolved Tickets</th><th>Avg. Resolution (hrs)</th></tr>
+    </thead>
+    <tbody>
+      {% for row in category_stats %}
+      <tr>
+        <td>{{ row.category }}</td>
+        <td>{{ row.ticket_count }}</td>
+        <td>{{ "%.1f"|format(row.avg_hours) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No resolved tickets yet. Log and resolve a few tickets to see stats here.</p>
+  {% endif %}
+
+  <h2>Recent Tickets</h2>
+  {% if recent_tickets %}
+  <table>
+    <thead>
+      <tr><th>Customer</th><th>Channel</th><th>Category</th><th>Status</th><th>Created</th></tr>
+    </thead>
+    <tbody>
+      {% for t in recent_tickets %}
+      <tr>
+        <td>{{ t.customer_name }}</td>
+        <td>{{ t.channel }}</td>
+        <td>{{ t.category }}</td>
+        <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+        <td>{{ t.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No tickets yet. <a href="{{ url_for('new_ticket') }}">Log the first one</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>All Tickets</h1>
+  <p><a class="btn" href="{{ url_for('new_ticket') }}">+ Log New Ticket</a></p>
+
+  {% if tickets %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Customer</th><th>Channel</th><th>Category</th>
+        <th>Description</th><th>Status</th><th>Created</th><th>Resolved</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr>
+        <td>#{{ t.id }}</td>
+        <td>{{ t.customer_name }}</td>
+        <td>{{ t.channel }}</td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.description }}</td>
+        <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+        <td>{{ t.created_at }}</td>
+        <td>{{ t.resolved_at or "—" }}</td>
+        <td>
+          {% if t.status == 'open' %}
+          <form method="post" action="{{ url_for('resolve_ticket', ticket_id=t.id) }}">
+            <button class="btn btn-small" type="submit">Resolve</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No tickets logged yet.</p>
+  {% endif %}
+{% endblock %}

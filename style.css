@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+.navbar {
+  background: #1f3864;
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar .brand { font-weight: 700; font-size: 18px; }
+.navbar .links a {
+  color: #dfe7f5;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+.navbar .links a:hover { color: #fff; text-decoration: underline; }
+
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+h1 { color: #1f3864; }
+h2 { color: #2f5496; margin-top: 30px; font-size: 18px; }
+
+.cards { display: flex; gap: 16px; margin: 16px 0 24px; }
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  min-width: 140px;
+}
+.card-number { font-size: 28px; font-weight: 700; color: #1f3864; }
+.card-label { font-size: 13px; color: #666; margin-top: 4px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eee; font-size: 14px; }
+th { background: #eef2f8; color: #1f3864; font-size: 13px; text-transform: uppercase; }
+
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge-open { background: #fdecea; color: #c0392b; }
+.badge-resolved { background: #e8f7ee; color: #1e8449; }
+
+.btn {
+  display: inline-block;
+  background: #2f5496;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover { background: #1f3864; }
+.btn-small { padding: 4px 10px; font-size: 12px; }
+
+.form { background: #fff; padding: 20px; border-radius: 8px; max-width: 480px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.form label { display: block; margin-bottom: 14px; font-size: 14px; color: #444; }
+.form input, .form select, .form textarea {
+  width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;
+}
+
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.flash-success { background: #e8f7ee; color: #1e8449; }
+
+.muted { color: #777; font-size: 14px; }

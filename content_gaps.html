@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Help-Content Gap Report</h1>
+  <p class="muted">Issue categories customers are contacting support about, that have no matching FAQ/help article yet — ranked by ticket volume so the content team can prioritize.</p>
+
+  {% if gaps %}
+  <table>
+    <thead>
+      <tr><th>Category (no FAQ)</th><th>Tickets Raised</th></tr>
+    </thead>
+    <tbody>
+      {% for g in gaps %}
+      <tr>
+        <td>{{ g.category }}</td>
+        <td>{{ g.ticket_count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No content gaps detected — every ticket category has a matching FAQ.</p>
+  {% endif %}
+
+  <h2>Existing FAQ Coverage</h2>
+  {% if covered %}
+  <table>
+    <thead><tr><th>Category</th><th>Article Title</th></tr></thead>
+    <tbody>
+      {% for c in covered %}
+      <tr><td>{{ c.category }}</td><td>{{ c.title }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+{% endblock %}
